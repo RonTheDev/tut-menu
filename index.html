@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>תפריט · עגלת קפה</title>
+<meta name="description" content="תפריט עגלת קפה — אוכל, שתייה קלה, גלידות ושתייה חמה">
+<meta name="theme-color" content="#f3efe6">
+<meta property="og:title" content="תפריט · עגלת קפה">
+<meta property="og:description" content="אוכל · שתייה קלה · גלידות · שתייה">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f3efe6;--green:#1f3d2c;--green-2:#2c4a37;--ink:#213328;
+    --muted:#5c6b5f;--line:#b9c3b6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#e7e3d8;color:var(--ink);font-family:"Heebo",sans-serif;-webkit-font-smoothing:antialiased}
+  body{padding:22px 12px 40px;display:flex;justify-content:center}
+
+  .card{width:100%;max-width:760px;background:var(--cream);
+    border:3px solid var(--green);border-radius:22px;
+    padding:34px 30px 26px;position:relative;overflow:hidden;
+    box-shadow:0 18px 50px rgba(31,61,44,.22)}
+
+  .deco{position:absolute;color:var(--green);opacity:.9;pointer-events:none}
+  .deco.tl{top:2px;right:4px;width:150px}
+  .deco.tr{top:6px;left:6px;width:120px}
+  .deco svg{width:100%;height:auto;display:block}
+
+  header{text-align:center;position:relative;z-index:2;padding-top:8px;margin-bottom:20px}
+  .cup{width:78px;color:var(--green);margin:0 auto 2px}
+  h1{font-family:"Frank Ruhl Libre",serif;font-weight:900;color:var(--green);
+     font-size:76px;line-height:.92;letter-spacing:1px}
+  .subtitle{display:flex;align-items:center;justify-content:center;gap:12px;
+     color:var(--green-2);font-size:22px;font-weight:500;margin-top:6px}
+  .subtitle::before,.subtitle::after{content:"";height:2px;width:34px;background:var(--green-2);border-radius:2px}
+
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:26px 30px;position:relative;z-index:2}
+  .divider{position:absolute;top:8px;bottom:60px;right:50%;width:1px;background:var(--line);z-index:1}
+  @media(max-width:620px){.cols{grid-template-columns:1fr}.divider{display:none}}
+
+  .section{margin-bottom:22px}
+  .bar{background:var(--green);color:#f2eee4;border-radius:11px;
+       text-align:center;font-family:"Frank Ruhl Libre",serif;font-weight:700;
+       font-size:26px;padding:9px 14px;display:flex;align-items:center;justify-content:center;gap:10px;
+       box-shadow:0 4px 0 rgba(31,61,44,.15)}
+  .bar .leaf{width:20px;height:20px;color:#cbe0c0}
+
+  ul{list-style:none;margin-top:14px}
+  li{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:10px;
+     padding:7px 2px;font-size:20px}
+  .ico{width:36px;height:36px;color:var(--green);display:flex;align-items:center;justify-content:center}
+  .ico svg{width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .name{font-weight:500;white-space:nowrap;position:relative}
+  .name small{display:block;font-size:13px;color:var(--muted);font-weight:400;margin-top:-2px}
+  .mid{position:relative;height:1px;align-self:end;margin-bottom:9px;border-bottom:2px dotted var(--line);min-width:16px}
+  .price{font-weight:700;color:var(--ink);white-space:nowrap;font-size:21px}
+  .price .sh{color:var(--green-2);font-weight:500}
+
+  li.two{align-items:center}
+  li.two .stack{display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+  li.two .stack .r{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;width:150px}
+  li.two .stack .lbl{font-size:14px;color:var(--muted)}
+  li.two .stack .dl{border-bottom:2px dotted var(--line);height:12px}
+
+  footer{text-align:center;margin-top:14px;position:relative;z-index:2}
+  .footrule{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--green-2)}
+  .footrule::before,.footrule::after{content:"";height:1.5px;flex:1;max-width:150px;background:var(--line)}
+  .bon{font-family:"Frank Ruhl Libre",serif;font-weight:500;font-style:italic;font-size:28px;color:var(--green)}
+  .heart{color:var(--green);font-size:20px;margin-top:2px}
+
+  @media print{
+    body{background:#fff;padding:0}
+    .card{box-shadow:none;border-radius:0;max-width:100%;border-width:4px}
+    @page{margin:8mm}
+  }
+</style>
+</head>
+<body>
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="i-bagel" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="4.5"/><path d="M10 11l.5.5M21 10l.4.4M22 20l.5.4M11 22l.4.4M9 16l.5.2"/></symbol>
+  <symbol id="i-sandwich" viewBox="0 0 32 32"><path d="M5 12l11-5 11 5-11 5z"/><path d="M5 12v4l11 5 11-5v-4"/><path d="M8 15c2 1 4 1 6 0M18 17c2 1 4 1 6 0"/></symbol>
+  <symbol id="i-muffin" viewBox="0 0 32 32"><path d="M9 15c-3 0-4-5 0-5 0-4 6-5 7-2 2-2 8-1 7 3 3 0 3 4 0 4"/><path d="M9 15h14l-2 10H11z"/><path d="M13 15l-1 10M19 15l1 10"/></symbol>
+  <symbol id="i-salad" viewBox="0 0 32 32"><path d="M6 15h20a10 10 0 0 1-20 0z"/><path d="M11 15c-3-4 1-8 4-6 1-4 7-3 6 1 3-1 5 3 2 5"/></symbol>
+  <symbol id="i-choco" viewBox="0 0 32 32"><rect x="7" y="7" width="18" height="18" rx="2"/><path d="M13 7v18M19 7v18M7 13h18M7 19h18"/></symbol>
+  <symbol id="i-croissant" viewBox="0 0 32 32"><path d="M6 22c4-12 16-12 20 0-4-3-7-3-10-3s-6 0-10 3z"/><path d="M12 19l2-4M16 19v-5M20 19l-2-4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M16 11v10M11 16h10"/></symbol>
+  <symbol id="i-bottle" viewBox="0 0 32 32"><path d="M13 4h6M14 4v3c0 2-3 3-3 6v13a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V13c0-3-3-4-3-6V4"/><path d="M11 16h10"/></symbol>
+  <symbol id="i-can" viewBox="0 0 32 32"><rect x="10" y="6" width="12" height="20" rx="3"/><path d="M10 10h12M10 22h12"/></symbol>
+  <symbol id="i-juice" viewBox="0 0 32 32"><path d="M11 10h10v16H11z"/><path d="M11 10l2-3h6l2 3"/><path d="M18 7l2-3"/></symbol>
+  <symbol id="i-water" viewBox="0 0 32 32"><path d="M16 5c4 6 7 9 7 13a7 7 0 0 1-14 0c0-4 3-7 7-13z"/></symbol>
+  <symbol id="i-popsicle" viewBox="0 0 32 32"><rect x="10" y="4" width="12" height="16" rx="6"/><path d="M16 20v8"/></symbol>
+  <symbol id="i-icecup" viewBox="0 0 32 32"><path d="M11 14h10l-1 12h-8z"/><path d="M11 14c-1-5 4-6 5-4 1-3 6-2 5 2"/></symbol>
+  <symbol id="i-popstripe" viewBox="0 0 32 32"><rect x="10" y="4" width="12" height="16" rx="6"/><path d="M11 9l10-1M11 13l10-1M16 20v8"/></symbol>
+  <symbol id="i-iced" viewBox="0 0 32 32"><path d="M10 11h12l-1.5 15h-9z"/><path d="M10 11h12"/><path d="M17 11l2-6"/><path d="M12 16h8"/></symbol>
+  <symbol id="i-slush" viewBox="0 0 32 32"><path d="M10 14h12l-1.5 12h-9z"/><path d="M10 14c1-4 5-6 6-6s5 2 6 6"/><path d="M17 8V4"/></symbol>
+  <symbol id="i-hotcup" viewBox="0 0 32 32"><path d="M7 14h16v6a8 8 0 0 1-16 0z"/><path d="M23 15a4 4 0 0 1 0 8"/><path d="M12 6c-1 1 1 2 0 3M16 5c-1 1 1 2 0 3M20 6c-1 1 1 2 0 3"/></symbol>
+  <symbol id="i-mug" viewBox="0 0 32 32"><path d="M8 12h13v9a6 6 0 0 1-12 0z"/><path d="M21 14a4 4 0 0 1 0 6"/></symbol>
+  <symbol id="i-tea" viewBox="0 0 32 32"><path d="M8 15h13v4a6 6 0 0 1-12 0z"/><path d="M21 16a3 3 0 0 1 0 5"/><path d="M8 25h13"/><path d="M15 8c-1 1 1 2 0 3"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 3C6 5 4 10 5 15C10 15 15 12 16 6C16 6 13 3 11 3Z"/><path d="M5 15C7 12 10 9 15 7"/></symbol>
+ </defs>
+</svg>
+
+<main class="card">
+  <div class="deco tl" aria-hidden="true">
+    <svg viewBox="0 0 150 150" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 96 C30 70 44 66 62 78"/><path d="M62 78 C40 92 26 92 12 108"/>
+      <path d="M62 78 C64 60 60 44 46 34"/><path d="M46 34 C58 40 66 52 62 78"/>
+      <path d="M18 100 C12 108 8 118 16 128 C26 134 34 128 34 118 C30 106 24 100 18 100 Z"/>
+      <path d="M22 110 l3 4 M27 108 l2 5 M18 116 l4 2"/>
+      <path d="M60 96 C54 104 52 116 62 124 C74 128 82 118 80 108 C74 98 66 94 60 96 Z"/>
+      <path d="M64 106 l3 4 M70 104 l2 5 M60 112 l4 2"/>
+    </svg>
+  </div>
+  <div class="deco tr" aria-hidden="true">
+    <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M112 14 C86 26 66 44 52 74"/><path d="M96 22 C92 34 92 46 100 54"/>
+      <path d="M78 40 C74 52 74 64 82 72"/><path d="M100 54 C110 50 116 40 112 30"/>
+      <path d="M82 72 C92 70 100 60 98 50"/>
+      <ellipse cx="30" cy="96" rx="12" ry="8" transform="rotate(-30 30 96)"/>
+      <path d="M24 92 C30 96 30 100 26 104" transform="rotate(-30 30 96)"/>
+      <ellipse cx="46" cy="104" rx="12" ry="8" transform="rotate(20 46 104)"/>
+      <path d="M40 100 C46 104 46 108 42 112" transform="rotate(20 46 104)"/>
+    </svg>
+  </div>
+
+  <header>
+    <div class="cup" aria-hidden="true">
+      <svg viewBox="0 0 90 78" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M30 6 C26 12 34 16 30 22 M45 4 C41 10 49 14 45 20 M60 6 C56 12 64 16 60 22"/>
+        <path d="M16 34 h52 v10 a24 24 0 0 1 -24 24 h-4 a24 24 0 0 1 -24 -24 z"/>
+        <path d="M68 38 a12 12 0 0 1 0 20"/><path d="M12 72 h56"/>
+      </svg>
+    </div>
+    <h1>תפריט</h1>
+    <div class="subtitle">עגלת קפה</div>
+  </header>
+
+  <div class="cols">
+    <div class="divider" aria-hidden="true"></div>
+
+    <div class="col">
+      <section class="section">
+        <div class="bar"><svg class="leaf"><use href="#i-leaf"/></svg>אוכל</div>
+        <ul>
+          <li><span class="ico"><svg><use href="#i-bagel"/></svg></span><span class="name">בייגל טוסט</span><span class="mid"></span><span class="price">38 <span class="sh">₪</span></span></li>
+          <li><span class="ico"><svg><use href="#i-sandwich"/></svg></span><span class="name">כריך</span><span class="mid"></span><span class="price">35 <span class="sh">₪</span></span></li>
+          <li><span class="ico"><svg><use href="#i-muffin"/></svg></span><span class="name">מאפינס</span><span class="mid"></span><span class="price">14 <span class="sh">₪</span></span></li>
+          <li><span class="ico"><svg><use href="#i-salad"/></svg></span><span class="name">סלט פטה</span><span class="mid"></span><span class="price">42 <span class="sh">₪</span></span></li>
+          <li><span class="ico"><svg><use href="#i-choco"/></svg></span><span class="name">קוביות שוקולד</span><span class="mid"></span><span class="price">10 <span class="sh">₪</span></span></li>
+          <li><span class="ico"><svg><use href="#i-croissant"/></svg></span><span class="name">קרואסון חמאה</span><span class="mid"></span><span class="price">14 <span class="sh">₪</span></span></li>
+          <li><span class="ico"><svg><use href="#i-croissant"/></svg></span><span class="name">קרואסונים<small>שוקולד / שקדים</small></span><span class="mid"></span><span class="price">16 <span class="sh">₪</span></span></li>
+          <li><span class="ico"><svg><use href="#i-plus"/></svg></span><span class="name">תוספות לטוסט</span><span class="mid"></span><span class="price">5 <span class="sh">₪</span></span></li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <div class="bar"><svg class="leaf"><use href="#i-leaf"/></svg>שתייה קלה</div>
+        <ul>
+          <li><span class="ico"><svg><use href="#i-bottle"/></svg></span><span class="name">מים בטעמים / סודה</span><span class="mid"></span><span class="price">12 <span class="sh">₪</span></span></li>
+          <li><span class="ico"><svg><use href="#i-can"/></svg></span><span class="name">פאנטה / ספרייט</span><span class="mid"></span><span class="price">14 <span class="sh">₪</span></span></li>
+          <li><span class="ico"><svg><use href="#i-can"/></svg></span><span class="name">קוקה קולה / קולה זירו</span><span class="mid"></span><span class="price">14 <span class="sh">₪</span></span></li>
+          <li><span class="ico"><svg><use href="#i-juice"/></svg></span><span class="name">תפוזים / ענבים</span><span class="mid"></span><span class="price">14 <span class="sh">₪</span></span></li>
+          <li><span class="ico"><svg><use href="#i-water"/></svg></span><span class="name">מים</span><span class="mid"></span><span class="price">10 <span class="sh">₪</span></span></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="section">
+        <div class="bar">גלידות</div>
+        <ul>
+          <li><span class="ico"><svg><use href="#i-popsicle"/></svg></span><span class="name">ארטיקים קרח</span><span class="mid"></span><span class="price">10 <span class="sh">₪</span></span></li>
+          <li><span class="ico"><svg><use href="#i-icecup"/></svg></span><span class="name">גלידה</span><span class="mid"></span><span class="price">16 <span class="sh">₪</span></span></li>
+          <li><span class="ico"><svg><use href="#i-popstripe"/></svg></span><span class="name">טילון</span><span class="mid"></span><span class="price">14 <span class="sh">₪</span></span></li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <div class="bar">שתייה<svg class="leaf"><use href="#i-hotcup"/></svg></div>
+        <ul>
+          <li><span class="ico"><svg><use href="#i-iced"/></svg></span><span class="name">אייס קפה</span><span class="mid"></span><span class="price">16 <span class="sh">₪</span></span></li>
+          <li><span class="ico"><svg><use href="#i-iced"/></svg></span><span class="name">קפה קר</span><span class="mid"></span><span class="price">18 <span class="sh">₪</span></span></li>
+          <li><span class="ico"><svg><use href="#i-slush"/></svg></span><span class="name">ברד</span><span class="mid"></span><span class="price">10 <span class="sh">₪</span></span></li>
+          <li class="two">
+            <span class="ico"><svg><use href="#i-hotcup"/></svg></span>
+            <span class="name">קפה חם
+              <span class="stack">
+                <span class="r"><span class="lbl">קטן</span><span class="dl"></span><span class="price">14 <span class="sh">₪</span></span></span>
+                <span class="r"><span class="lbl">גדול</span><span class="dl"></span><span class="price">18 <span class="sh">₪</span></span></span>
+              </span>
+            </span>
+          </li>
+          <li><span class="ico"><svg><use href="#i-mug"/></svg></span><span class="name">שוקו חם / קר</span><span class="mid"></span><span class="price">15 <span class="sh">₪</span></span></li>
+          <li><span class="ico"><svg><use href="#i-tea"/></svg></span><span class="name">תה</span><span class="mid"></span><span class="price">10 <span class="sh">₪</span></span></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footrule"><span class="bon">בתיאבון!</span></div>
+    <div class="heart">♥</div>
+  </footer>
+</main>
+</body>
+</html>
